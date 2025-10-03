@@ -1,0 +1,177 @@
+<div class="min-h-screen bg-[#F1F5F9] dark:bg-[#0F172A] p-8 font-sans">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6 bg-gradient-to-r from-[#0A1F44] to-[#1E3A8A] p-4 rounded-xl shadow-lg">
+    <div class="flex items-center gap-4">
+      <button routerLink="/dashboard" class="p-2 rounded-full hover:bg-blue-700 transition transform hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <h1 class="text-white text-2xl font-bold">Gestion des Demandes</h1>
+      <span class="ml-2 bg-blue-600 text-white px-2 py-1 rounded-full text-sm font-semibold shadow">{{ demandesFiltrees.length }}</span>
+    </div>
+    <img src="assets/images/logo.png" alt="Banquier Avatar" class="w-10 h-10 rounded-full border-2 border-blue-500 shadow-md" />
+  </div>
+
+  <!-- Barre de recherche -->
+<div class="flex items-center mb-6">
+  <input
+    type="text"
+    [(ngModel)]="searchId"
+    placeholder="Rechercher par ID client..."
+    class="w-1/3 p-3 rounded-xl border border-blue-300 shadow focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+  />
+  <button
+    (click)="searchDemandesByClient()"
+    class="ml-3 bg-[#0A1F44] text-white px-4 py-2 rounded-xl shadow hover:scale-105 transition"
+  >
+    Rechercher
+  </button>
+  <button
+    *ngIf="searchId.trim() !== ''"
+    (click)="resetSearch()"
+    class="ml-2 px-3 py-2 bg-gray-400 text-white rounded-xl hover:bg-gray-500 transition"
+  >
+    Réinitialiser
+  </button>
+</div>
+
+  <!-- Liste des demandes -->
+  <div class="space-y-6">
+    <div *ngFor="let demande of demandesPage" class="bg-white/90 dark:bg-gray-800 rounded-xl shadow-xl p-6 hover:shadow-2xl transition">
+
+      <!-- Infos principales -->
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h2 class="text-lg font-semibold text-[#0F172A] dark:text-white flex items-center gap-2 mb-3">
+            <i class='bx bxs-user text-blue-600'></i> {{ demande.clientNom }}
+          </h2>
+
+          <!-- Grille -->
+          <div class="grid grid-cols-3 gap-x-12 gap-y-2 text-sm">
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+    <i class='bx bxs-id-card'></i> ID Demande : {{ demande.demandeId }}
+  </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-envelope'></i> {{ demande.clientEmail }}
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-bank'></i> Compte : {{ demande.numeroCompte }}
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-dollar-circle'></i> Solde : {{ demande.solde | currency:'DZD' }}
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-credit-card'></i> Type : {{ demande.typeChequier }} (x{{ demande.nombreChequiers }})
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-calendar'></i> Date : {{ demande.dateDemande | date }}
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-building-house'></i> Agence demande : {{ demande.agenceNom }}
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 flex items-center gap-2">
+              <i class='bx bxs-home'></i> Agence client : {{ demande.agenceClient }}
+            </p>
+            <p class="flex items-center gap-2" [ngClass]="demande.compteBloque ? 'text-red-500' : 'text-green-600'">
+              <i class='bx bxs-lock'></i> Compte bloqué : {{ demande.compteBloque ? 'Oui' : 'Non' }}
+            </p>
+            <p class="flex items-center gap-2" [ngClass]="demande.clientBlackListed ? 'text-red-500' : 'text-green-600'">
+              <i class='bx bxs-user-x'></i> Black-listé : {{ demande.clientBlackListed ? 'Oui' : 'Non' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Badge statut -->
+        <span [ngClass]="{
+            'bg-yellow-100 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-100': demande.codeStatut === 'EN_ATTENTE',
+            'bg-blue-100 text-blue-800 dark:bg-blue-800 dark:text-blue-100': demande.codeStatut === 'COMMANDE',
+            'bg-green-100 text-green-800 dark:bg-green-800 dark:text-green-100': demande.codeStatut === 'PRET',
+            'bg-purple-100 text-purple-800 dark:bg-purple-800 dark:text-purple-100': demande.codeStatut === 'REMIS'
+          }"
+          class="px-3 py-1 rounded-full text-sm font-medium shadow">
+          {{ getLabelStatut(demande.codeStatut) }}
+        </span>
+      </div>
+
+      <!-- Progress -->
+      <div class="flex items-center justify-between mt-4 relative">
+        <div *ngFor="let step of steps; let i = index" class="flex flex-col items-center relative flex-1">
+          <div *ngIf="i < steps.length - 1" class="absolute top-4 left-1/2 w-full h-0.5"
+            [ngClass]="i <= getStepIndex(demande.codeStatut) ? 'bg-blue-600' : 'bg-gray-300 dark:bg-gray-600'"></div>
+
+          <div class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-white"
+            [ngClass]="{
+              'bg-yellow-500': step.value === 'EN_ATTENTE' && getStepIndex(demande.codeStatut) >= i,
+              'bg-blue-600': step.value === 'COMMANDE' && getStepIndex(demande.codeStatut) >= i,
+              'bg-green-600': step.value === 'PRET' && getStepIndex(demande.codeStatut) >= i,
+              'bg-purple-600': step.value === 'REMIS' && getStepIndex(demande.codeStatut) >= i,
+              'bg-gray-300 dark:bg-gray-600': getStepIndex(demande.codeStatut) < i
+            }">
+            <i *ngIf="getStepIndex(demande.codeStatut) >= i" class='bx bxs-check'></i>
+            <span *ngIf="getStepIndex(demande.codeStatut) < i">{{ i+1 }}</span>
+          </div>
+          <span class="text-xs mt-1 dark:text-gray-300">{{ step.label }}</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-end gap-4 mt-6">
+        <button *ngIf="showValiderRefuser(demande)" (click)="validerDemande(demande.demandeId)"
+          class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center gap-2 shadow">
+          <i class='bx bxs-check-circle'></i> Valider
+        </button>
+
+        <button *ngIf="showValiderRefuser(demande)" (click)="ouvrirRefus(demande)"
+          class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2 shadow">
+          <i class='bx bxs-x-circle'></i> Refuser
+        </button>
+
+        <button *ngIf="showChangerStatut(demande)" (click)="changerStatut(demande.demandeId)"
+          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2 shadow">
+          <i class='bx bxs-right-arrow-circle'></i> Changer statut
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex justify-between items-center mt-4">
+    <button (click)="prevPage()" 
+            [disabled]="currentPage === 1"
+            class="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50">Précédent</button>
+
+    <span>Page {{ currentPage }} / {{ totalPages }}</span>
+
+    <button (click)="nextPage()" 
+            [disabled]="currentPage === totalPages"
+            class="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50">Suivant</button>
+  </div>
+</div>
+
+<div *ngIf="showRefusDialog" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+  <div class="bg-white p-6 rounded-xl shadow-xl w-96 dark:bg-[#1E293B] relative z-50">
+    <h3 class="text-lg font-semibold mb-4 dark:text-white">Motif du refus</h3>
+
+    <!-- Motif prédéfini -->
+    <label class="block mb-2 dark:text-gray-200">Motif prédéfini :</label>
+    <select [(ngModel)]="selectedMotifId" class="w-full border p-2 rounded mb-4 dark:bg-[#334155] dark:text-white">
+      <option [ngValue]="null" disabled>-- Choisir un motif --</option>
+      <option *ngFor="let m of motifsPredefinis" [ngValue]="m.id">{{ m.libelle }}</option>
+    </select>
+
+    <!-- Motif libre -->
+    <div *ngIf="selectedMotifId === 0">
+      <label class="block mb-2 dark:text-gray-200">Motif libre :</label>
+      <textarea [(ngModel)]="motifLibre" class="w-full border p-2 rounded mb-4 dark:bg-[#334155] dark:text-white"></textarea>
+    </div>
+
+    <div class="flex justify-end">
+      <button class="bg-gray-400 text-white px-3 py-1 rounded mr-2 hover:bg-gray-500" (click)="annulerRefus()">Annuler</button>
+      <button class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700" (click)="confirmerRefus()">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+
+

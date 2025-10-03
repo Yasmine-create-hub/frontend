@@ -1,0 +1,12 @@
+.bg-glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  .hover-glow:hover {
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.5);
+  transform: translateY(-3px) scale(1.02);
+}
+
+}
