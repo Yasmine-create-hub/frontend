@@ -1,0 +1,132 @@
+<div class="min-h-screen flex bg-[#F1F5F9] dark:bg-[#0F172A]  transition-colors duration-500 font-sans h-screen">
+  
+  <!-- Sidebar -->
+  <aside class="w-56 bg-white flex flex-col rounded-r-[20px] shadow-lg h-full">
+
+    <!-- Logo -->
+    <div class="flex items-center justify-center h-20 border-b overflow-hidden rounded-tr-[20px]">
+      <img src="assets/images/azurbank-logo.png" alt="Azur Bank Logo" class="w-150 h-50" />
+    </div>
+
+    <!-- Menu -->
+    <ul class="flex flex-col flex-1 py-4">
+      <li>
+        <a routerLink="/dashboard"
+           class="group flex flex-row items-center h-12 px-4 transition-colors duration-200 text-gray-600 hover:bg-[#0A1F44] hover:text-gray-50 w-full rounded-lg">
+          <span class="flex flex-row items-center transform transition-transform duration-200 group-hover:translate-x-2">
+            <i class="bx bx-grid-alt text-2xl mr-2"></i>
+            <span class="text-sm font-medium">Dashboard</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/demandes"
+           class="group flex flex-row items-center h-12 px-4 transition-colors duration-200 text-gray-600 hover:bg-[#0A1F44] hover:text-gray-50 w-full rounded-lg">
+          <span class="flex flex-row items-center transform transition-transform duration-200 group-hover:translate-x-2">
+            <i class="bx bx-file text-2xl mr-2"></i>
+            <span class="text-sm font-medium">Demandes</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/clients"
+           class="group flex flex-row items-center h-12 px-4 transition-colors duration-200 text-gray-600 hover:bg-[#0A1F44] hover:text-gray-50 w-full rounded-lg">
+          <span class="flex flex-row items-center transform transition-transform duration-200 group-hover:translate-x-2">
+            <i class="bx bx-user text-2xl mr-2"></i>
+            <span class="text-sm font-medium">Clients</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/dashboard/historique"
+           class="group flex flex-row items-center h-12 px-4 transition-colors duration-200 text-gray-600 hover:bg-[#0A1F44] hover:text-gray-50 w-full rounded-lg">
+          <span class="flex flex-row items-center transform transition-transform duration-200 group-hover:translate-x-2">
+            <i class="bx bx-history text-2xl mr-2"></i>
+            <span class="text-sm font-medium">Historique</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Déconnexion en bas -->
+<div class="p-6 mt-auto border-t border-gray-200">
+  <button 
+    (click)="logout()"  
+    class="w-full px-5 py-2 bg-[#0A1F44] hover:bg-blue-800 text-white rounded-lg shadow transition transform hover:scale-105">
+    Déconnexion
+  </button>
+</div>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 p-8 space-y-8 overflow-y-auto">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <h1 class="text-3xl font-bold text-[#0F172A] dark:text-white">Dashboard Banquier</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <img src="assets/images/logo.png" alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-[#3B82F6]" />
+      </div>
+    </div>
+
+   <!-- Cartes statistiques dynamiques -->
+<div *ngIf="stats as s" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+  <!-- Demandes en attente -->
+  <div class="bg-white dark:bg-[#1E293B] p-6 rounded-xl shadow flex items-center justify-between transition transform hover:-translate-y-1 hover:scale-[1.01]">
+    <div>
+      <h2 class="text-gray-500 dark:text-gray-300">Demandes en attente</h2>
+      <p class="text-3xl font-bold text-[#0F172A] dark:text-white">{{ s.demandesEnAttente }}</p>
+    </div>
+    <i class="bx bx-time text-4xl text-[#0F172A]"></i>
+  </div>
+
+  <!-- Demandes validées -->
+  <div class="bg-white dark:bg-[#1E293B] p-6 rounded-xl shadow flex items-center justify-between transition transform hover:-translate-y-1 hover:scale-[1.01]">
+    <div>
+      <h2 class="text-gray-500 dark:text-gray-300">Demandes validées</h2>
+      <p class="text-3xl font-bold text-[#3B82F6]">{{ s.demandesValidees }}</p>
+    </div>
+    <i class="bx bx-check-circle text-4xl text-green-500"></i>
+  </div>
+
+  <!-- Demandes refusées -->
+  <div class="bg-white dark:bg-[#1E293B] p-6 rounded-xl shadow flex items-center justify-between transition transform hover:-translate-y-1 hover:scale-[1.01]">
+    <div>
+      <h2 class="text-gray-500 dark:text-gray-300">Demandes refusées</h2>
+      <p class="text-3xl font-bold text-red-500">{{ s.demandesRefusees }}</p>
+    </div>
+    <i class="bx bx-x-circle text-4xl text-red-500"></i>
+  </div>
+
+  <!-- Clients actifs -->
+  <div class="bg-white dark:bg-[#1E293B] p-6 rounded-xl shadow flex items-center justify-between transition transform hover:-translate-y-1 hover:scale-[1.01]">
+    <div>
+      <h2 class="text-gray-500 dark:text-gray-300">Clients actifs</h2>
+      <p class="text-3xl font-bold text-[#60A5FA]">{{ s.totalClients }}</p>
+    </div>
+    <i class="bx bx-user-check text-4xl text-blue-500"></i>
+  </div>
+</div>
+
+   <!-- Graphique Statut des demandes -->
+<div class="grid grid-cols-1 gap-6 mt-6">
+  <div class="bg-white dark:bg-[#1E293B] p-6 rounded-xl shadow hover:shadow-xl transition transform hover:-translate-y-1 hover:scale-[1.01]">
+    <div class="flex items-center gap-2 mb-4">
+      <i class='bx bx-pie-chart-alt text-[#3B82F6] text-2xl'></i>
+      <h3 class="font-semibold text-lg text-[#0F172A] dark:text-white">
+        Statut des demandes
+      </h3>
+    </div>
+    <div class="w-full max-w-md mx-auto">
+      <canvas id="demandesChart" class="w-full h-52"></canvas>
+    </div>
+  </div>
+</div>
+
+
+  </main>
+</div>
+<router-outlet></router-outlet>

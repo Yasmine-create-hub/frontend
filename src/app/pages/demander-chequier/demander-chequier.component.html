@@ -1,0 +1,161 @@
+<div class="flex min-h-screen bg-gray-100">
+  <app-sidebar></app-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 p-8 bg-gray-100">
+    <div class="max-w-4xl mx-auto bg-white shadow p-8 rounded-lg">
+      <h2 class="text-2xl font-bold text-center text-[#0A1F44] mb-8">
+        Demander un Chéquier
+      </h2>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-6">
+
+  <!-- Identifiant client -->
+  <div>
+    <label class="block font-semibold mb-2">Identificateur client</label>
+    <input
+      formControlName="idClient"
+      type="text"
+      class="w-full border rounded px-3 py-2"
+      (blur)="onIdChange()"
+      placeholder="Entrez votre id"
+    />
+    <div *ngIf="form.get('idClient')?.invalid && (form.get('idClient')?.touched || submitted)" class="text-red-500 text-sm mt-1">
+       Identifiant client obligatoire
+    </div>
+  </div>
+
+  <!-- Numéro de compte -->
+  <div>
+    <label class="block font-semibold mb-2">Votre numéro de compte</label>
+    <input
+      formControlName="numCompte"
+      type="text"
+      class="w-full border rounded px-3 py-2"
+      placeholder="Sélectionnez votre Compte"
+    />
+    <div *ngIf="form.get('numCompte')?.invalid && (form.get('numCompte')?.touched || submitted)" class="text-red-500 text-sm mt-1">
+       Numéro de compte obligatoire
+    </div>
+  </div>
+
+  <!-- Nom auto -->
+  <div>
+    <label class="block font-semibold mb-2">Nom</label>
+    <input formControlName="nom" type="text"
+           class="w-full border rounded px-3 py-2 bg-gray-100" readonly />
+  </div>
+
+  <!-- Email auto -->
+  <div>
+    <label class="block font-semibold mb-2">Email</label>
+    <input formControlName="email" type="email"
+           class="w-full border rounded px-3 py-2 bg-gray-100" readonly />
+  </div>
+
+  <!-- Nombre chéquier -->
+  <div>
+    <label class="block font-semibold mb-2">Nombre de chéquiers</label>
+    <input formControlName="nbChequiers" type="number" min="1"
+           class="w-full border rounded px-3 py-2"/>
+    <div *ngIf="form.get('nbChequiers')?.invalid && (form.get('nbChequiers')?.touched || submitted)" class="text-red-500 text-sm mt-1">
+  <span *ngIf="form.get('nbChequiers')?.errors?.['required']">
+     Le nombre de chéquiers est obligatoire
+  </span>
+  <span *ngIf="form.get('nbChequiers')?.errors?.['min']">
+     Le nombre minimum est 1
+  </span>
+</div>
+  </div>
+
+  <!-- Type de chéquier -->
+  <div>
+    <label class="block font-semibold mb-2">Type de chéquier</label>
+    <select formControlName="type" class="w-full border rounded px-3 py-2">
+      <option value="">Sélectionnez</option>
+      <option value="25">25 chèques</option>
+      <option value="50">50 chèques</option>
+    </select>
+    <div *ngIf="form.get('type')?.invalid && (form.get('type')?.touched || submitted)" class="text-red-500 text-sm mt-1">
+       Type de chéquier obligatoire
+    </div>
+  </div>
+
+  <!-- Agence -->
+  <div class="col-span-2">
+    <label class="block font-semibold mb-2">Agence de Demande</label>
+    <div class="flex space-x-6">
+      <label>
+        <input type="radio" value="mon" formControlName="agence" (change)="onAgenceChange()"/> Mon agence
+      </label>
+      <label>
+        <input type="radio" value="autre" formControlName="agence" (change)="onAgenceChange()"/> Autre agence
+      </label>
+    </div>
+
+    <!-- Champ dynamique -->
+    <div *ngIf="form.get('agence')?.value === 'mon'" class="mt-4">
+      <input formControlName="nomAgence" type="text"
+             class="w-full border rounded px-3 py-2 bg-gray-100" readonly />
+    </div>
+
+    <div *ngIf="form.get('agence')?.value === 'autre'" class="mt-4">
+      <input formControlName="nomAgence" type="text"
+             placeholder="Entrez le nom de l'agence"
+             class="w-full border rounded px-3 py-2"/>
+      <div *ngIf="form.get('nomAgence')?.invalid && (form.get('nomAgence')?.touched || submitted)" class="text-red-500 text-sm mt-1">
+         Nom de l'agence obligatoire
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="col-span-2 flex justify-end space-x-4 mt-6">
+    <button type="reset" class="bg-gray-200 px-4 py-2 rounded">
+      Retour
+    </button>
+    <button type="submit"
+            class="bg-[#0A1F44] text-white px-6 py-2 rounded hover:bg-blue-800 transition">
+      Soumettre la demande
+    </button>
+  </div>
+</form>
+<!-- Popup -->
+<div *ngIf="showPopup"
+     class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+
+  <div
+    class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center transform transition duration-300 ease-out scale-95">
+
+    <!-- Icône -->
+    <div class="flex justify-center mb-4 text-5xl">
+      <span *ngIf="popupTitle === 'Éligible'" class="text-green-500"></span>
+      <span *ngIf="popupTitle === 'Non éligible'" class="text-red-500"></span>
+      <span *ngIf="popupTitle === 'Erreur'" class="text-[#0A1F44]"></span>
+    </div>
+
+    <!-- Titre -->
+    <h3 class="text-2xl font-bold mb-4"
+        [ngClass]="popupTitle === 'Éligible' ? 'text-green-600' 
+                   : popupTitle === 'Non éligible' ? 'text-red-600' 
+                   : 'text-[#0A1F44]'">
+      {{ popupTitle }}
+    </h3>
+
+    <!-- Détails -->
+    <ul class="text-gray-600 mb-6 space-y-2 text-lg">
+      <li *ngFor="let detail of popupDetails">• {{ detail }}</li>
+    </ul>
+
+    <!-- Bouton -->
+    <button (click)="closePopup()"
+      class="px-6 py-2 bg-[#0A1F44] text-white rounded-lg shadow hover:bg-opacity-90 hover:shadow-md transition">
+      Fermer
+    </button>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</div>

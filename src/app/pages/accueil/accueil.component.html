@@ -1,0 +1,88 @@
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full bg-[#0A1F44] text-white shadow-lg z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <!-- Logo -->
+    <div class="flex items-center space-x-3">
+      <img [src]="logoPath" [alt]="bankName + ' Logo'" class="w-10 h-10" />
+      <h1 class="text-2xl font-bold">{{ bankName }}</h1>
+    </div>
+
+    <!-- Navigation -->
+    <ul class="flex space-x-6">
+      <li><a routerLink="/" class="hover:text-gray-300">Accueil</a></li>
+      <li><a href="#apropos" class="hover:text-gray-300">À propos</a></li>
+      <li>
+        <a routerLink="/demander-chequier" class="hover:text-gray-300">
+          Demande de chéquier
+        </a>
+      </li>
+      <li><a href="#contact" class="hover:text-gray-300">Contact</a></li>
+      <!-- Bouton Connexion -->
+      <li>
+        <a
+          routerLink="/login"
+          class="ml-4 bg-white text-[#0A1F44] font-semibold px-4 py-2 rounded-lg shadow hover:bg-gray-400 transition"
+        >
+          Connexion
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section
+  class="h-screen flex flex-col justify-center items-center bg-gradient-to-r from-[#0A1F44] to-[#1E3A8A] text-white text-center px-6"
+>
+  <h2 class="text-4xl md:text-6xl font-extrabold mb-6">{{ heroTitle }}</h2>
+  <p class="text-lg md:text-xl mb-8 max-w-2xl">{{ heroSubtitle }}</p>
+  <button
+    routerLink="/demander-chequier"
+    class="bg-white text-[#0A1F44] font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-200 transition"
+  >
+    {{ heroButton }}
+  </button>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos" class="py-20 bg-gray-100 text-center px-6">
+  <h3 class="text-3xl font-bold text-[#0A1F44] mb-8">{{ aboutTitle }}</h3>
+  <p class="max-w-3xl mx-auto text-gray-700 leading-relaxed">
+    {{ aboutText }}
+  </p>
+  <img
+    [src]="nompath"
+    [alt]="bankName + ' Logo'"
+    class="mt-10 mx-auto w-40 rounded-lg shadow-lg bg-white p-4"
+  />
+</section>
+
+<!-- FORMULAIRE -->
+<section id="formulaire" class="py-20 bg-white text-center px-6">
+  <h3 class="text-3xl font-bold text-[#0A1F44] mb-8">{{ formTitle }}</h3>
+  <p class="text-gray-600 mb-6">{{ formText }}</p>
+  <button
+    routerLink="/demander-chequier"
+    class="bg-[#0A1F44] text-white px-6 py-3 rounded-lg shadow hover:bg-[#163060] transition"
+  >
+    {{ formButton }}
+  </button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 bg-[#0A1F44] text-white px-6">
+  <h3 class="text-3xl font-bold mb-8 text-center">{{ contactTitle }}</h3>
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="mb-4"><strong>Adresse :</strong> {{ adresse }}</p>
+    <p class="mb-4"><strong>Téléphone :</strong> {{ telephone }}</p>
+    <p class="mb-4"><strong>Email :</strong> {{ email }}</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-800 text-gray-300 text-center py-6">
+  <p>{{ footerText }}</p>
+</footer>
+
+<router-outlet></router-outlet>

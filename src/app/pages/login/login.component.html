@@ -1,0 +1,92 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 relative">
+ <!-- Flèche retour -->
+<a routerLink="/accueil" 
+   class="absolute top-4 left-4 text-indigo-900 hover:text-indigo-700">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" 
+       viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+  </svg>
+</a>
+
+  <div class="bg-white rounded-2xl shadow-lg flex max-w-5xl w-full overflow-hidden">
+    
+    <!-- Partie gauche (illustration) -->
+    <div class="hidden md:flex w-1/2 bg-gray-50 items-center justify-center p-8">
+      <img src="assets/images/IM2.png" alt="login illustration" class="max-h-96 object-contain">
+    </div>
+
+    <!-- Partie droite (formulaire) -->
+    <div class="w-full md:w-1/2 p-8">
+      <h2 class="text-2xl font-bold text-center mb-6">Login</h2>
+      <div class="w-20 h-0.5 bg-[#0A1F44] mx-auto mb-8"></div>
+
+      <form [formGroup]="form" (ngSubmit)="onLogin()" class="space-y-5">
+        <!-- Nom utilisateur -->
+        <div>
+          <label class="block font-semibold mb-2">Nom utilisateur</label>
+          <input 
+            type="text"
+            formControlName="username"
+            autocomplete="off"
+      autocorrect="off"
+      spellcheck="false"
+            placeholder="utilisateur"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+          />
+          <div *ngIf="form.get('username')?.touched && form.get('username')?.invalid" class="text-red-500 text-sm mt-1">
+             Le nom d'utilisateur est obligatoire.
+          </div>
+        </div>
+
+        <!-- Mot de passe -->
+        <div>
+          <label class="block font-semibold mb-2">Mot de passe</label>
+          <div class="flex items-center border border-gray-300 rounded-lg relative">
+            <span class="px-3 text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M12 11c0-1.657-1.343-3-3-3S6 9.343 6 11s1.343 3 3 3 3-1.343 3-3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M17 11V9a5 5 0 00-10 0v2H5v10h14V11h-2z" />
+              </svg>
+            </span>
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              formControlName="password"
+              placeholder="********"
+          
+      autocomplete="new-password"
+              class="w-full px-3 py-3 rounded-r-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+            />
+            
+            <!-- Bouton afficher/masquer -->
+            <button type="button" (click)="togglePassword()" class="absolute right-3 text-gray-400 hover:text-gray-600">
+              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.956 9.956 0 012.228-3.578m2.832-2.833A9.956 9.956 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.953 9.953 0 01-4.151 5.176M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </button>
+          </div>
+          <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid" class="text-red-500 text-sm mt-1">
+             Le mot de passe est obligatoire.
+          </div>
+        </div>
+
+        <!-- Bouton login -->
+        <button type="submit" 
+          class="w-full bg-[#0A1F44] text-white py-3 rounded hover:bg-blue-800 transition">
+          Se connecter
+        </button>
+        <div *ngIf="errorMessage" class="text-red-500 text-center mt-3">
+  {{ errorMessage }}
+</div>
+      </form>
+    </div>
+  </div>
+</div>
